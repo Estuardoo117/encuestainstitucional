@@ -1,462 +1,202 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    {{-- CONFIGURACION BASICA DE LA PAGINA --}}
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Encuesta de Satisfaccion|CECyTE</title>
-    {{-- enlace de bootstrap --}}
-    <Link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Encuesta de satisfacción | CECyTE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        /*UNICAMENTE ESTILOS PERZONALIZADOS La mayor parte del diseño se realiza con bootstrap*/
-        body {
-            background-color: #f4f7fb;
+        body { background: #f3f6fb; color: #243247; }
+        .hero { background: linear-gradient(135deg, #102b4e, #1769aa); }
+        .hero .container { max-width: 1100px; }
+        .survey-card { border: 0; border-radius: 1.25rem; box-shadow: 0 1rem 2.5rem rgba(20, 45, 75, .12); }
+        .question-number { width: 2.5rem; height: 2.5rem; flex: 0 0 2.5rem; display: inline-flex; align-items: center; justify-content: center; border-radius: .75rem; background: #e8f1ff; color: #0d6efd; font-weight: 700; }
+        .btn-survey { background: #0d6efd; border-color: #0d6efd; color: #fff; }
+        .btn-survey:hover { background: #0a58ca; border-color: #0a58ca; color: #fff; }
+        .form-select { min-height: 48px; }
+        @media (max-width: 575.98px) {
+            .hero { padding-top: 2.5rem !important; padding-bottom: 3.5rem !important; }
+            .hero h1 { font-size: 2rem; }
+            .survey-card .card-body { padding: 1.25rem !important; }
         }
-        /*fondo perzonalizado de la seccion principal*/
-        .hero {
-            background: linear-gradient(135deg, #0b1f3a, #123f6d);
-        }
-        /* Color perzonalizado del boton*/
-        .btn-encuesta {
-            background-color: #0d6efd;
-            border-color: #0d6efd;
-            color: white;
-        }
-
-        .btn-encuesta:hover{
-            background-color: #0956c7;
-            border-color: #0956c7;
-            color: white;
-        }
-        /*color del numero de cada pregunta*/
-        .numero-pregunta {
-            background-color: #eaf2ff;
-            color: #0d6efd;
-            width: 40px;
-            height: 40px;
-        }
-        </style>
+    </style>
 </head>
 <body>
-{{-- BARRA DE NAVEGACION --}}
 <nav class="navbar navbar-expand-lg bg-white border-bottom">
     <div class="container">
-
-        {{-- Nombre de la aplicacion --}}
-        <a href="{{ url('/') }}" class="navbar-brand fw-bold text-primary">
-
-            CECyTE
-
-        </a>
-
-        {{-- Boton para dispositivos moviles --}}
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-
+        <a href="{{ url('/') }}" class="navbar-brand fw-bold text-primary">CECyTE</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
             <span class="navbar-toggler-icon"></span>
         </button>
-
-        {{-- opciones del menu --}}
         <div class="collapse navbar-collapse" id="menu">
-
             <ul class="navbar-nav ms-auto">
-
-                {{-- Enlace de inicio --}}
-                <li class="nav-item">
-
-                 <a href="{{ url('/') }}" clas="nav-link">
-                    
-                    inicio
-
-                  
-                 </a>
-                </li>
-                {{-- 
-                @guest muestra el enlace solamente cuando el usuario no ha iniciado sesion.
-                --}}   
-
+                <li class="nav-item"><a href="{{ url('/') }}" class="nav-link active">Inicio</a></li>
                 @guest
-
-                <li class="nav-item">
-                    <a href="{{route('login')}}" class="nav-link">
-
-                        Iniciar sesion
-
-                    </a>
-                </li>
-
+                    <li class="nav-item"><a href="{{ route('login') }}" class="nav-link">Iniciar sesión</a></li>
                 @endguest
-
             </ul>
         </div>
-    </nav>
-    {{-- SECCION PRINCIPAL --}}
-
-    <SECTION class="hero text-white py-5">
-        <div class="container py-5">
-            <div class="row justify-content-center text-center">
-                <div class="col-ig-8">
-
-                    {{-- Etiqueta --}}
-                    <span class="badge bg-linht text-primary rounded-pill px-3 mb-3">
-
-                        partisipacion estudiantil 
-                        
-                    </span>
-
-                    {{-- Titulo --}}
-                    >h1 class="display-4 fw-bold">
-
-                    Tu opinion transforma
-
-                </h1>
-                
-                {{-- Descripcion --}}
-                <p class = "lead text-white-50 mt - 3">
-
-                    Ayudanos a conocer tu experiencia dentro de nuestra
-                    institucion. Tus respuestas nos permitiran identificar
-                    areas de oportunidad y continuar mejorando la calidad
-                    educativa y los servicios del CECyTE.
-
-                </p>
-            </div>
-        </div>
     </div>
-</section>
-               
-{{-- CONTENEDOR PRINCIPAL DE LA ENCUESTAA--}}
- <main class= "container">
-    <div class= "row justify-content-center">
-        <div class= "col-12 col-lg-9>"
+</nav>
 
-    
-
-        {{--
-        
-        La clase "mt-n5" permite colocar la tarjeta 
-        sobre la seccion anterior
-        
-        --}}
-
-
-     <div class="card border-0 rounded-4 shadow-ig mt-n5 mb-5">
-
-    {{--  ENCABEZADO DE LA ENCUESTA --}}
-     
-    <div class="card-body p-4 p-md-5">
-        <h2 class="fw-bold mb-2">
-            Encuesta de Satisfaccion
-        </h2>
-
-        <p class="text-secondary mb-4">
-            selecciona la respuesta que mejor represente tu opinion.
+<header class="hero text-white py-5">
+    <div class="container py-lg-4 text-center">
+        <span class="badge rounded-pill bg-light text-primary px-3 py-2 mb-3">Participación estudiantil</span>
+        <h1 class="display-5 fw-bold mb-3">Tu opinión transforma</h1>
+        <p class="lead text-white-50 mx-auto mb-0" style="max-width: 760px">
+            Ayúdanos a conocer tu experiencia dentro de nuestra institución. Tus respuestas nos permitirán identificar áreas de oportunidad y mejorar la calidad educativa y los servicios del CECyTE.
         </p>
-    
-    
- {{-- FORMULARIO --}}
- <form action="{{route('encuesta.store') }}" method="POST">
-{{-- Proteccion CSRF de Laravel --}}
-@CSRF
-
-{{-- PREGUTA 1 --}}
-
-<div class="py-4 border-bottom">
-
-    <div class="d-flex gap-3 alingn-items-start mb-3">
-
-        {{-- Numero de la pregunta --}}
-        <div
-           class="numero-pregunta rounded-3
-                  d-flex aling-items-center
-                  justify-content-center
-                  flex-shrink-0 fw-bold">
-        01
     </div>
+</header>
 
-    {{-- Pregunta --}}
-    <label class="fw-semibold pt-2">
-        ¿Que tan satisfecho estas con la calidad educativa?
-    </label>
-</div>
+<main class="container py-4 py-md-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-9">
+            <section class="card survey-card">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="h3 fw-bold mb-2">Encuesta de satisfacción</h2>
+                    <p class="text-secondary mb-4">Selecciona la respuesta que mejor represente tu opinión. Todas las preguntas son obligatorias.</p>
 
-<select class="form-select form-select-ig" name="p1" required>
-    <option value= "">
-        selecciona una respuesta
-    </option>
+                    @if (session('error'))
+                        <div class="alert alert-warning" role="alert">{{ session('error') }}</div>
+                    @endif
+                    @if ($errors->any())
+                        <div class="alert alert-danger" role="alert">
+                            <strong>Revisa tus respuestas:</strong>
+                            <ul class="mb-0 mt-2">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
 
-    <option value="Excelente">
-        Excelente
-    </option>
+                    @if (isset($encuesta) && $encuesta)
+                        <form action="{{ route('encuesta.store') }}" method="POST">
+                            @csrf
 
-    <option value="Buena">
-        Buena
-    </option>
+                            <div class="py-4 border-bottom">
+                                <div class="d-flex gap-3 align-items-start mb-3">
+                                    <span class="question-number">01</span>
+                                    <label for="p1" class="fw-semibold pt-2">¿Qué tan satisfecho estás con la calidad educativa?</label>
+                                </div>
+                                <select id="p1" name="p1" class="form-select" required>
+                                    <option value="">Selecciona una respuesta</option>
+                                    @foreach (['Excelente', 'Buena', 'Regular', 'Mala'] as $opcion)
+                                        <option value="{{ $opcion }}" @selected(old('p1') === $opcion)>{{ $opcion }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
 
-    <option value="Regular">
-        Regular
-    </option>
+                            <div class="py-4 border-bottom">
+                                <div class="d-flex gap-3 align-items-start mb-3">
+                                    <span class="question-number">02</span>
+                                    <label for="p2" class="fw-semibold pt-2">¿Cómo calificas el desempeño de los docentes?</label>
+                                </div>
+                                <select id="p2" name="p2" class="form-select" required>
+                                    <option value="">Selecciona una respuesta</option>
+                                    @foreach (['Excelente', 'Buena', 'Regular', 'Mala'] as $opcion)
+                                        <option value="{{ $opcion }}" @selected(old('p2') === $opcion)>{{ $opcion }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
 
-    <option value="Mala">
-        Mala
-    </option>
-</select>
-</div>
+                            <div class="py-4 border-bottom">
+                                <div class="d-flex gap-3 align-items-start mb-3">
+                                    <span class="question-number">03</span>
+                                    <label for="p3" class="fw-semibold pt-2">¿Cómo calificas las instalaciones?</label>
+                                </div>
+                                <select id="p3" name="p3" class="form-select" required>
+                                    <option value="">Selecciona una respuesta</option>
+                                    @foreach (['Excelente', 'Buena', 'Regular', 'Mala'] as $opcion)
+                                        <option value="{{ $opcion }}" @selected(old('p3') === $opcion)>{{ $opcion }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
 
-   {{-- PREGUNTA 2 --}}
+                            <div class="py-4 border-bottom">
+                                <div class="d-flex gap-3 align-items-start mb-3">
+                                    <span class="question-number">04</span>
+                                    <label for="p4" class="fw-semibold pt-2">¿Qué tan satisfecho estás con los laboratorios?</label>
+                                </div>
+                                <select id="p4" name="p4" class="form-select" required>
+                                    <option value="">Selecciona una respuesta</option>
+                                    @foreach (['Muy satisfecho', 'Satisfecho', 'Poco satisfecho', 'Insatisfecho'] as $opcion)
+                                        <option value="{{ $opcion }}" @selected(old('p4') === $opcion)>{{ $opcion }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
 
-   <div class= "py-4 border-bottom">
-    
-    <div class= "d-flex gap-3 align-items-start mb-3">
-        <div
-            class="numero-pregunta rounded-3">
-                   d-flex align-items-center
-                   <justify-content-center></justify-content-center>
+                            <div class="py-4 border-bottom">
+                                <div class="d-flex gap-3 align-items-start mb-3">
+                                    <span class="question-number">05</span>
+                                    <label for="p5" class="fw-semibold pt-2">¿La atención administrativa es adecuada?</label>
+                                </div>
+                                <select id="p5" name="p5" class="form-select" required>
+                                    <option value="">Selecciona una respuesta</option>
+                                    @foreach (['Si', 'Parcialmente', 'No'] as $opcion)
+                                        <option value="{{ $opcion }}" @selected(old('p5') === $opcion)>{{ $opcion }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
 
-                   
-                   {{-- PREGUNTA 5 --}}
+                            <div class="py-4 border-bottom">
+                                <div class="d-flex gap-3 align-items-start mb-3">
+                                    <span class="question-number">06</span>
+                                    <label for="p6" class="fw-semibold pt-2">¿Te sientes seguro dentro de la institución?</label>
+                                </div>
+                                <select id="p6" name="p6" class="form-select" required>
+                                    <option value="">Selecciona una respuesta</option>
+                                    @foreach (['Si', 'No'] as $opcion)
+                                        <option value="{{ $opcion }}" @selected(old('p6') === $opcion)>{{ $opcion }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
 
-                   <div class="py-4 border-bottom">
-                    <div class="d-flex gap-3 alingn-items-start mb-3">
-                        <div
-                        class="numero-pregunta rounded-3
-                        d-flex align-items-center
-                        flex-shrink-0 fw-bold">
-                        
-                        05
+                            <div class="py-4 border-bottom">
+                                <div class="d-flex gap-3 align-items-start mb-3">
+                                    <span class="question-number">07</span>
+                                    <label for="p7" class="fw-semibold pt-2">¿Recomendarías estudiar en el CECyTE?</label>
+                                </div>
+                                <select id="p7" name="p7" class="form-select" required>
+                                    <option value="">Selecciona una respuesta</option>
+                                    @foreach (['Definitivamente si', 'Probablemente si', 'Probablemente no', 'Definitivamente no'] as $opcion)
+                                        <option value="{{ $opcion }}" @selected(old('p7') === $opcion)>{{ $opcion }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
 
-                    </div>
-                    <label class="fw-semibold pt-2">
+                            <div class="py-4">
+                                <div class="d-flex gap-3 align-items-start mb-3">
+                                    <span class="question-number">08</span>
+                                    <label for="p8" class="fw-semibold pt-2">¿Las actividades extracurriculares son suficientes?</label>
+                                </div>
+                                <select id="p8" name="p8" class="form-select" required>
+                                    <option value="">Selecciona una respuesta</option>
+                                    @foreach (['Si', 'No', 'No estoy seguro'] as $opcion)
+                                        <option value="{{ $opcion }}" @selected(old('p8') === $opcion)>{{ $opcion }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
 
-                        ¿la atencion administrativa es adecuada?
-
-                    </label>
-
+                            <div class="text-center pt-3">
+                                <button type="submit" class="btn btn-survey btn-lg rounded-3 px-5 fw-semibold w-100 w-sm-auto">Enviar mis respuestas</button>
+                            </div>
+                        </form>
+                    @else
+                        <div class="alert alert-info mb-0" role="status">
+                            En este momento no hay una encuesta activa. Vuelve a intentarlo más tarde.
+                        </div>
+                    @endif
                 </div>
-                <select class="form-select form-select-lg" name="p5" required>
-
-                    <option value="">
-
-                        selecciona una respuesta
-
-                    </option>
-                </option value="si">
-
-                si
-
-            </option>
-
-            <option value="parcialmente">
-
-                parcialmente
-
-            </option>
-        </option value="No">
-
-        No
-
-    </option>
-
-                </select>
-
-                   </div>
-
-                   {{-- Pregunta 6 --}}
-
-        </div class="py-4 border-bottom">
-
-        </div class="d-flex gap-3 align-items-start mb-3">
-        </div
-        class="numero-pregunta rounded-3
-        d-flex align-items-center
-        justify-content-center
-        flex-shrink-0 fw-bold">
-
-        06
-
+            </section>
         </div>
-
-        <label class="fw-semibold pt-2">
-
-            ¿te sientes seguro dentro de la institucion?
-
-        </label>
-
     </div>
-
-    <select class="form-select form-select-lg" name="p6" required>
-
-        <option value="">
-
-            Selecciona una respuesta
-
-        </option>
-
-        <option value="si">
-
-            si
-
-        </option>
-
-        <option value="no">
-
-            No
-
-        </option>
-
-    </select>
-
-   </div>
-
-   {{-- PREGUNTA 7 --}}
-
-   <div class="py-4 border-bottom">
-
-    <div class="d-flex gap-4 align-items-start mb-3">
-
-        <div
-            class="numero-pregunta rounded-3
-            d-flex align-items-center
-            justify-content-center
-            flex-shrink-0 fw-bold">
-
-        07
-
-    </div>
-
-    <label class="fw-semibold pt-2">
-
-        ¿Recomendarias estudiar en el CECyTE?
-
-    </label>
-
-</div>
-
-<select class="form-select form-select-ig" name="p7" required>
-
-    <option value="">
-
-        selecciona una respuesta
-
-    </option>
-
-    <option value="Definitivamente si">
-          
-      Definitivamente si
-
-    </option>
-
-    <option value="Probablemente si">
-
-      Probablemente si
-
-    </option>
-
-    <option value="Probablemente no">
-
-        Probablemente no
-
-    </option>
-
-    <option value="Definitivamente no">
-
-        Definitivamente no
-
-     </option>
-    </select>
-
-</div>
-
-    {{-- PREGUTA 8 --}}
-
-<div class="py-4">
-
-    <div class="d-flex gap-3 aling-items-start mb-3">
-
-      </div
-            class="numero-preguta rounded-3
-             d-flex align-items-center
-             justify-content-center
-             flex-shrink-0 fw-bold">
-         
-            08
-
-    </div>
-
-    <label class="fw-semibold pt-2"
-    
-       ¿Las actividades son extracurriculares son suficientes?
-
-</label>
-
-</div>
-
-<select class="form-select form-select-ig" name="p8" required>
-
-    <option value="">
-
-        selecciona una respuesta 
-
-    </option>
-    
-    <option value="Si">
-
-       Si 
-
-    </option>
-
-    <option volue="No">
-
-      No 
-
-    </optioon>
-
-    <option value="No estoy seguro">
-
-        No eatoy seguro 
-
-    </option>
-
-</select>
-
-</div>
-
-{{-- boton de  envio --}}
-
-<div class= "text-center pt-3">
-
-    <button type="submit"
-        class="btn-encuesta btn-ig
-                rounded-3 px-5 fw-bold">
-
-                enviar mis respuestas
-
-</span>
-
-    </button>
-
-</div>
-
-</form>
-
-        </div>
-
-    </div>
-
-</div>
-
-</div>
-
- </main>
-
- 
-
-
-
-    </div>
-    
-    </body>
-        </html>
-
-
-        
+</main>
+
+<footer class="text-center text-secondary py-4">
+    <small>CECyTE · Encuesta de satisfacción institucional</small>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
