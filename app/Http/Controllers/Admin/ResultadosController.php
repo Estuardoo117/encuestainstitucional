@@ -7,14 +7,14 @@ use App\Models\Encuesta;
 use App\Models\Respuesta;
 use Illuminate\Http\Request;
 
-class ResultadoController extends Controller
+class ResultadosController extends Controller
 {
     //
     public function index(Request $request)
     {
         $encuestaActiva = Encuesta::where('estado', true)->first();
 
-        if ($encuestaActiva === false) {
+        if (!$encuestaActiva) {
             return back()->with('error', 'No hay ninguna encuesta activa.');
         }
 
@@ -65,8 +65,8 @@ class ResultadoController extends Controller
             ],
         ];
 
-        $respuestasPositvas = 0;
-        $respuestasNegativa = 0;
+        $respuestasPositivas = 0;
+        $respuestasNegativas = 0;
         $totalRespuestas = 0;
 
         /* 
