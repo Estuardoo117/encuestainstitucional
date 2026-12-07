@@ -44,7 +44,7 @@ class EncuestaController extends Controller
 
     public function show(Encuesta $encuesta)
     {
-        return redirect()->route('admin.encuestas.index');
+        return view('admin.encuestas.show', compact('encuesta'));
     }
 
     public function edit(Encuesta $encuesta)
