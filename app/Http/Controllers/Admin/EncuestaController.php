@@ -3,96 +3,66 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Encuesta;/*se agrega esta linea */
+use App\Models\Encuesta;
 use Illuminate\Http\Request;
 
 class EncuestaController extends Controller
 {
-    /**
-     * Muestra el panel de administracion con las encuestas
-     */
     public function index()
     {
-        //
-        $encuestas= Encuesta::ordeeBy('anio','desc')->get();
-        return view('admin.encuesta.index', compact('encuestas'));
+        $encuestas = Encuesta::orderBy('anio', 'desc')->get();
+
+        return view('admin.encuestas.index', compact('encuestas'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('admin.encuestas.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request, Encuesta $encuesta)
+    public function store(Request $request)
     {
-        //
-        $request->validate([
-            'anio'=>[
-                'required',
-                'integer',
-                'min:2020',
-                'max:2100',
-                'unique:encuestas,anio',
-            ],
-        ],[
-            'anio.required'=>'El año es obligatorio.',
-            'anio.integer'=>'El año debe ser un numero.',
-            'anio.min'=>'El año no es valido.',
-            'anio.max'=>'El año no es valido.',
-            'anio.unique'=>'Ya existe una encuesta para ese año.',
+        $validated = $request->validate([
+            'anio' => ['required', 'integer', 'min:2020', 'max:2100', 'unique:encuestas,anio'],
+        ], [
+            'anio.required' => 'El año es obligatorio.',
+            'anio.integer' => 'El año debe ser un número.',
+            'anio.min' => 'El año no es válido.',
+            'anio.max' => 'El año no es válido.',
+            'anio.unique' => 'Ya existe una encuesta para ese año.',
         ]);
 
-       $encuesta->update([
-        'anio'=>$request->anio,
-       ]);
+        Encuesta::create([
+            'anio' => $validated['anio'],
+            'estado' => false,
+        ]);
 
         return redirect()
-        ->route('admin.encuestas.index')
-        ->with('success','La encuesta fue creada correctamente');
-    
+            ->route('admin.encuestas.index')
+            ->with('success', 'La encuesta fue creada correctamente. Puedes activarla desde la administración cuando esté disponible esa función.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(Encuesta $encuesta)
     {
-        //
+        return redirect()->route('admin.encuestas.index');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function edit(Encuesta $encuesta)
     {
-        //
+        return redirect()->route('admin.encuestas.index');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Encuesta $encuesta)
     {
-        //
+        return redirect()->route('admin.encuestas.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Encuesta $encuesta)
     {
-        //
         $encuesta->delete();
 
         return redirect()
-        ->route('admin.encuesta.index')
-        ->with('success', 'la encuesta fue eliminada correctamente.');
-
+            ->route('admin.encuestas.index')
+            ->with('success', 'La encuesta fue eliminada correctamente.');
     }
 }
