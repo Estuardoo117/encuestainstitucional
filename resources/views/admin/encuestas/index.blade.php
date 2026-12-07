@@ -125,8 +125,6 @@
                             </td>
                             <td class="text-end px-3 px-md-4">
                                 <div class="action-buttons">
-                                    <a href="{{ route('admin.encuestas.show', $encuesta) }}" class="btn btn-sm btn-outline-primary" title="Ver" aria-label="Ver encuesta"><i class="bi bi-eye"></i></a>
-                                    <a href="{{ route('admin.encuestas.edit', $encuesta) }}" class="btn btn-sm btn-outline-warning" title="Editar" aria-label="Editar encuesta"><i class="bi bi-pencil"></i></a>
                                     <form action="{{ route('admin.encuestas.destroy', $encuesta) }}" method="POST" onsubmit="return confirm('¿Deseas eliminar esta encuesta?');">
                                         @csrf
                                         @method('DELETE')
