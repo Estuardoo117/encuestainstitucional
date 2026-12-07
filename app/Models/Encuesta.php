@@ -4,30 +4,24 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;/*se agrega*/;
-
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Encuesta extends Model
 {
-    //
+    use HasFactory;
 
-use HasFactory;
+    protected $fillable = [
+        'anio',
+        'estado',
+    ];
 
-protected $fillable = [
-    'anio',
-    'estado',
+    protected $casts = [
+        'anio' => 'integer',
+        'estado' => 'boolean',
+    ];
 
-];
-
-protected $casts = [
-    'anio' => 'integer',
-    'estado' => 'boolean',
-
-];
-
-public function respuestas(): HasMany
-{
-    return $this->hasMany(Respuesta::class);
-
-   }
+    public function respuestas(): HasMany
+    {
+        return $this->hasMany(Respuesta::class);
+    }
 }
